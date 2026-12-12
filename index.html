@@ -3,82 +3,373 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stationary Shop</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f8f6f2;
-      --card: #ffffff;
-      --text: #1f2421;
-      --muted: #5c645f;
-      --accent: #2b59c3;
-      --border: #e5e0d8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    main {
-      max-width: 560px;
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 32px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #e9effd;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 2rem;
-      line-height: 1.2;
-    }
-    p {
-      margin: 0 0 18px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-    .meta {
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    code {
-      background: #f1efe9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: var(--text);
-    }
-  </style>
+  <title>Stationary Shop — Fine Paper, Pens &amp; Desk Essentials</title>
+  <meta
+    name="description"
+    content="Curated notebooks, fountain & gel pens, desk organizers, and art supplies crafted for everyday writing and calmer workspaces."
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <span class="badge">Live on Vercel</span>
-    <h1>Stationary Shop</h1>
-    <p>
-      Your GitHub repository (<code>shinusafnasco/stationary-shop</code>) and Vercel
-      project are now connected and deploying automatically.
-    </p>
-    <div class="meta">
-      Push changes to <code>main</code> to update production, or open a branch/PR for preview deployments.
+  <div class="announcement-bar">
+    <span>Free shipping on orders over $40</span>
+    <span class="dot" aria-hidden="true">•</span>
+    <span>Use code <strong>INK10</strong> for 10% off your first order</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Stationary Shop Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 3L21 15L14 25L7 15L14 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="14" cy="14" r="2" fill="currentColor" />
+            <path d="M14 16V25" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Stationary Shop</strong>
+          <small>Paper • Ink • Desk</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog">Catalog</a>
+        <a href="#collections">Collections</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#newsletter">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box" aria-label="Search products">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search pens, notebooks..." />
+        </label>
+
+        <button id="wishlistFilterBtn" class="icon-btn" type="button" title="Show saved items" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
+            <path
+              d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.6 6 4.5 8.5 4.5C10.1 4.5 11.4 5.3 12 6.5C12.6 5.3 13.9 4.5 15.5 4.5C18 4.5 20 6.6 20 9.2C20 15.2 12 20.5 12 20.5Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span id="wishlistCount" class="count-pill">0</span>
+        </button>
+
+        <button id="cartOpenBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
+            <path d="M6 7H18L19 20H5L6 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M9 7V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span>Cart</span>
+          <span id="cartCount" class="count-pill">0</span>
+        </button>
+      </div>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Small-Batch Stationery Studio</span>
+          <h1>Thoughtful paper, precision ink, calmer desks.</h1>
+          <p>
+            Discover fountain pens balanced for long writing sessions, 120gsm lay-flat
+            notebooks that resist bleed-through, and warm desk tools built to last.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Shop All Goods</a>
+            <a href="#collections" class="btn btn-secondary">Explore Curated Sets</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>120gsm</dt>
+              <dd>Fountain-pen friendly paper</dd>
+            </div>
+            <div>
+              <dt>48hr</dt>
+              <dd>Careful dispatch &amp; packing</dd>
+            </div>
+            <div>
+              <dt>4.9 ★</dt>
+              <dd>Loved by 2,400+ writers</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase" aria-label="Featured seasonal kit">
+          <div class="showcase-card">
+            <div class="showcase-art">
+              <svg viewBox="0 0 360 250" width="100%" height="100%" role="img" aria-label="Notebook, brass pen, and ink bottle illustration">
+                <rect width="360" height="250" rx="16" fill="#F2ECE1" />
+                <circle cx="290" cy="58" r="46" fill="#E6D8C3" />
+                <rect x="44" y="42" width="150" height="174" rx="10" fill="#2F4858" />
+                <rect x="54" y="42" width="12" height="174" fill="#233744" />
+                <rect x="78" y="72" width="92" height="46" rx="4" fill="#FAF7F2" />
+                <line x1="90" y1="88" x2="156" y2="88" stroke="#9EA7A2" stroke-width="3" stroke-linecap="round" />
+                <line x1="90" y1="100" x2="140" y2="100" stroke="#C5BEB2" stroke-width="3" stroke-linecap="round" />
+                <rect x="190" y="138" width="122" height="14" rx="7" transform="rotate(-24 190 138)" fill="#C68B59" />
+                <polygon points="300,82 315,75 307,93" fill="#2D2A26" />
+                <rect x="234" y="138" width="58" height="68" rx="10" fill="#FAF7F2" stroke="#2D2A26" stroke-width="2.5" />
+                <rect x="247" y="122" width="32" height="18" rx="4" fill="#2D2A26" />
+                <rect x="244" y="156" width="38" height="32" rx="4" fill="#3B6E8C" opacity="0.9" />
+              </svg>
+            </div>
+            <div class="showcase-footer">
+              <div>
+                <span class="tag">Featured Bundle</span>
+                <h2>The Everyday Writer Kit</h2>
+                <p>A5 Linen Notebook + Brass Fountain Pen + Midnight Ink</p>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-quick-add="starter-desk-bundle">
+                Add Kit — $58
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Curated Catalog</span>
+            <h2>Everything for your desk</h2>
+          </div>
+          <div class="catalog-controls">
+            <label class="sort-wrap">
+              <span>Sort:</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Product categories">
+          <button class="tab-btn active" type="button" data-category="all">All</button>
+          <button class="tab-btn" type="button" data-category="notebooks">Notebooks &amp; Paper</button>
+          <button class="tab-btn" type="button" data-category="pens">Pens &amp; Ink</button>
+          <button class="tab-btn" type="button" data-category="organizers">Desk Organizers</button>
+          <button class="tab-btn" type="button" data-category="art">Art &amp; Sketching</button>
+          <button class="tab-btn" type="button" data-category="gifts">Gift Sets</button>
+        </div>
+
+        <div id="resultsMeta" class="results-meta"></div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="collections" class="collections-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Shop by Purpose</span>
+            <h2>Curated collections</h2>
+          </div>
+        </div>
+
+        <div class="collections-grid">
+          <article class="collection-card">
+            <span class="collection-kicker">01 / Daily Notes</span>
+            <h3>The Morning Pages</h3>
+            <p>Thread-bound 120gsm notebooks paired with smooth-gliding gel and fountain pens.</p>
+            <button class="text-link" type="button" data-filter-cat="notebooks">Browse Notebooks →</button>
+          </article>
+
+          <article class="collection-card">
+            <span class="collection-kicker">02 / Precision Tools</span>
+            <h3>Drafting &amp; Sketch</h3>
+            <p>Weighted mechanical pencils, cold-press watercolor blocks, and archival fineliners.</p>
+            <button class="text-link" type="button" data-filter-cat="art">Browse Art Supplies →</button>
+          </article>
+
+          <article class="collection-card">
+            <span class="collection-kicker">03 / Clutter-Free</span>
+            <h3>The Calm Desk</h3>
+            <p>Solid walnut organizers, brass pen rests, and desktop planners that anchor your day.</p>
+            <button class="text-link" type="button" data-filter-cat="organizers">Browse Organizers →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="craft-section">
+      <div class="container craft-grid">
+        <div>
+          <span class="eyebrow">Why Paper Matters</span>
+          <h2>Made for tactile focus in a noisy digital world.</h2>
+          <p>
+            Every item in our catalog is tested in-house with wet fountain pen inks,
+            erasers, and daily carry. We prioritize FSC-certified acid-free paper,
+            refillable metal barrels, and plastic-free protective packaging.
+          </p>
+        </div>
+        <div class="craft-pillars">
+          <div class="pillar">
+            <strong>Acid-Free &amp; Archival</strong>
+            <span>Pages stay crisp for decades without yellowing or feathering.</span>
+          </div>
+          <div class="pillar">
+            <strong>Refillable First</strong>
+            <span>Standard international cartridges, converters, and replaceable leads.</span>
+          </div>
+          <div class="pillar">
+            <strong>30-Day Guarantee</strong>
+            <span>Try your tools at your desk—easy returns if anything feels off.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="newsletter-section">
+      <div class="container newsletter-box">
+        <div>
+          <span class="eyebrow">Stationery Dispatch</span>
+          <h2>Get early access to seasonal paper &amp; ink drops.</h2>
+          <p>Monthly notes on new arrivals, journaling prompts, and subscriber-only sets.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input
+            id="newsletterEmail"
+            type="email"
+            required
+            placeholder="you@example.com"
+            aria-label="Email address"
+          />
+          <button class="btn btn-primary" type="submit">Join List</button>
+        </form>
+        <p id="newsletterMessage" class="newsletter-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Stationary Shop</strong>
+        <p>Independent stationery storefront • Deployed on Vercel from GitHub.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#collections">Collections</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+      <p class="footer-copy">© <span id="yearNow">2026</span> Stationary Shop. Demo storefront.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button id="qvCloseBtn" class="modal-close" type="button" aria-label="Close product details">✕</button>
+      <div class="qv-grid">
+        <div id="qvArt" class="qv-art"></div>
+        <div class="qv-body">
+          <span id="qvCategory" class="tag"></span>
+          <h2 id="qvTitle"></h2>
+          <div id="qvRating" class="qv-rating"></div>
+          <p id="qvDesc" class="qv-desc"></p>
+          <div class="qv-variants">
+            <label for="qvVariantSelect">Option / Variant</label>
+            <select id="qvVariantSelect"></select>
+          </div>
+          <div class="qv-footer">
+            <strong id="qvPrice" class="qv-price"></strong>
+            <button id="qvAddBtn" class="btn btn-primary" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button id="cartCloseBtn" class="modal-close" type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingText">Add $40.00 for free shipping</p>
+      <div class="meter-track">
+        <div id="shippingBar" class="meter-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="drawer-foot">
+      <form id="promoForm" class="promo-row">
+        <input id="promoInput" type="text" placeholder="Promo code (try INK10)" aria-label="Promo code" />
+        <button class="btn btn-secondary btn-sm" type="submit">Apply</button>
+      </form>
+      <p id="promoStatus" class="promo-status"></p>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+        <div id="discountRow" hidden><span>Discount (10%)</span><span id="discountVal">-$0.00</span></div>
+        <div><span>Shipping</span><span id="shippingVal">$0.00</span></div>
+        <div class="total-line"><strong>Total</strong><strong id="totalVal">$0.00</strong></div>
+      </div>
+
+      <button id="checkoutOpenBtn" class="btn btn-primary btn-full" type="button" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button id="coCloseBtn" class="modal-close" type="button" aria-label="Close checkout">✕</button>
+      <h2 id="coTitle">Express Checkout</h2>
+      <p class="co-note">Demo checkout — no real payment is processed.</p>
+
+      <form id="checkoutForm" class="co-form">
+        <label>
+          Full Name
+          <input id="coName" type="text" required placeholder="Alex Morgan" />
+        </label>
+        <label>
+          Email Address
+          <input id="coEmail" type="email" required placeholder="alex@example.com" />
+        </label>
+        <label>
+          Shipping Address
+          <input id="coAddress" type="text" required placeholder="42 Paper Mill Lane, Portland, OR" />
+        </label>
+        <div class="co-summary">
+          <span>Order Total</span>
+          <strong id="coTotalVal">$0.00</strong>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Place Demo Order</button>
+      </form>
+
+      <div id="coSuccess" class="co-success" hidden>
+        <div class="success-badge">Order Confirmed</div>
+        <h3 id="coOrderId">Order #ST-1001</h3>
+        <p id="coSuccessText"></p>
+        <button id="coDoneBtn" class="btn btn-primary" type="button">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
