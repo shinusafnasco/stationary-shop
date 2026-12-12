@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stationary Shop</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #5c645f;
+      --accent: #2b59c3;
+      --border: #e5e0d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    main {
+      max-width: 560px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e9effd;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 18px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .meta {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    code {
+      background: #f1efe9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Live on Vercel</span>
+    <h1>Stationary Shop</h1>
+    <p>
+      Your GitHub repository (<code>shinusafnasco/stationary-shop</code>) and Vercel
+      project are now connected and deploying automatically.
+    </p>
+    <div class="meta">
+      Push changes to <code>main</code> to update production, or open a branch/PR for preview deployments.
+    </div>
+  </main>
+</body>
+</html>
