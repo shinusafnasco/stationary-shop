@@ -1,224 +1,155 @@
+const FREE_SHIPPING_THRESHOLD = 999;
+const SHIPPING_FEE = 79;
+
 const PRODUCTS = [
   {
     id: "linen-notebook-a5",
-    name: "Lay-Flat Linen Notebook A5",
+    name: "Linen Notebook A5",
     category: "notebooks",
-    categoryLabel: "Notebooks & Paper",
-    price: 22,
+    categoryLabel: "Notebooks",
+    price: 699,
     rating: 4.9,
     reviews: 184,
-    variants: ["Dot Grid — Sage", "Ruled — Charcoal", "Blank — Terracotta"],
-    desc: "192 pages of 120gsm acid-free Japanese paper bound in bookcloth with dual ribbon markers.",
-    art: { bg: "#ECE6DA", primary: "#557A67", secondary: "#2C3E35", type: "notebook" }
+    variants: ["Dot Grid — Sage", "Ruled — Charcoal", "Blank — Cream"],
+    desc: "Linen notebook with smooth lay-flat pages.",
+    image: "images/linen-notebook-a5.jpg"
   },
   {
     id: "brass-fountain-pen",
-    name: "Solid Brass Fountain Pen",
+    name: "Brass Fountain Pen",
     category: "pens",
     categoryLabel: "Pens & Ink",
-    price: 34,
+    price: 1299,
     rating: 4.9,
     reviews: 219,
     variants: ["Fine Nib (0.5mm)", "Medium Nib (0.7mm)", "Extra Fine (0.38mm)"],
-    desc: "Machined solid brass barrel that develops a rich patina, complete with converter and ink cartridge.",
-    art: { bg: "#F1E8DB", primary: "#B98249", secondary: "#2B2620", type: "fountain" }
+    desc: "Solid brass pen with smooth ink flow.",
+    image: "images/brass-fountain-pen.jpg"
   },
   {
     id: "archival-gel-set",
-    name: "Archival Gel Pen Set (6 Colors)",
+    name: "Gel Pen Set (6 Colors)",
     category: "pens",
     categoryLabel: "Pens & Ink",
-    price: 16,
+    price: 449,
     rating: 4.8,
     reviews: 312,
-    variants: ["0.5mm Muted Earth", "0.38mm Classic Black", "0.5mm Studio Brights"],
-    desc: "Quick-drying waterproof pigment ink with velvety rubberized grip and smooth needle tips.",
-    art: { bg: "#EAECEF", primary: "#3B6E8C", secondary: "#B5653B", type: "penset" }
+    variants: ["Muted Earth (0.5mm)", "Classic Black (0.38mm)", "Studio Mix (0.5mm)"],
+    desc: "6 quick-dry gel pens for neat notes.",
+    image: "images/archival-gel-set.jpg"
   },
   {
     id: "walnut-desk-caddy",
-    name: "Walnut & Brass Desk Caddy",
+    name: "Wooden Desk Caddy",
     category: "organizers",
-    categoryLabel: "Desk Organizers",
-    price: 42,
+    categoryLabel: "Organizers",
+    price: 1499,
     rating: 4.9,
     reviews: 95,
-    variants: ["American Walnut", "Natural White Oak"],
-    desc: "Modular tray with milled compartments for pens, paperclips, sticky notes, and your phone.",
-    art: { bg: "#EDE4D8", primary: "#7A5438", secondary: "#D4A36A", type: "caddy" }
+    variants: ["Natural Oak", "Walnut Finish"],
+    desc: "Solid wood holder for pens and pencils.",
+    image: "images/walnut-desk-caddy.jpg"
   },
   {
     id: "dot-bullet-journal",
-    name: "Hardcover Dot-Grid Journal",
+    name: "Hardcover Dot Journal",
     category: "notebooks",
-    categoryLabel: "Notebooks & Paper",
-    price: 19,
+    categoryLabel: "Notebooks",
+    price: 599,
     rating: 4.7,
     reviews: 146,
-    variants: ["5mm Dot Grid — Navy", "5mm Dot Grid — Sand"],
-    desc: "Numbered index pages, expandable back pocket, and 160gsm bleed-resistant sketching sheets.",
-    art: { bg: "#E7ECF0", primary: "#2F4858", secondary: "#C8B89A", type: "notebook" }
+    variants: ["Navy — Dot Grid", "Sand — Dot Grid"],
+    desc: "Sturdy dot-grid journal with ribbon bookmark.",
+    image: "images/dot-bullet-journal.jpg"
   },
   {
     id: "watercolor-pad",
-    name: "Cold-Press Watercolor Block",
+    name: "Watercolor Paper Block",
     category: "art",
-    categoryLabel: "Art & Sketching",
-    price: 24,
+    categoryLabel: "Art",
+    price: 799,
     rating: 4.8,
     reviews: 88,
-    variants: ["300gsm 9×12 in", "300gsm 6×9 in"],
-    desc: "100% cotton 300gsm paper glued on all four edges so washes dry flat without taping.",
-    art: { bg: "#F4EBE3", primary: "#C06C52", secondary: "#4E7A8E", type: "sketchpad" }
+    variants: ["9×12 in", "6×9 in"],
+    desc: "Thick cotton sheets for watercolor painting.",
+    image: "images/watercolor-pad.jpg"
   },
   {
     id: "washi-tape-trio",
-    name: "Japanese Washi Tape Trio",
+    name: "Washi Tape Trio",
     category: "art",
-    categoryLabel: "Art & Sketching",
-    price: 12,
+    categoryLabel: "Art",
+    price: 349,
     rating: 4.8,
     reviews: 204,
-    variants: ["Botanical Grid", "Terracotta Stripes", "Monochrome Lines"],
-    desc: "Semi-translucent rice paper tape that tears cleanly by hand and repositions cleanly.",
-    art: { bg: "#EFE8E2", primary: "#A85D44", secondary: "#6E8B74", type: "washi" }
+    variants: ["Botanical Mix", "Terracotta Mix", "Monochrome"],
+    desc: "3 easy-tear paper tapes for journals.",
+    image: "images/washi-tape-trio.jpg"
   },
   {
     id: "drafting-pencil",
-    name: "Weighted Drafting Pencil 0.5mm",
+    name: "Metal Drafting Pen",
     category: "pens",
     categoryLabel: "Pens & Ink",
-    price: 18,
+    price: 549,
     rating: 4.9,
     reviews: 163,
-    variants: ["Matte Graphite (0.5mm)", "Brushed Silver (0.7mm)"],
-    desc: "Knurled aluminum grip and retractable sleeve engineered for crisp notes and technical sketches.",
-    art: { bg: "#E8E8E6", primary: "#43464B", secondary: "#9CA0A6", type: "pencil" }
+    variants: ["Brushed Silver (0.5mm)", "Matte Graphite (0.7mm)"],
+    desc: "Metal grip pen for sharp, clean lines.",
+    image: "images/drafting-pencil.jpg"
   },
   {
     id: "weekly-desk-planner",
-    name: "Undated Weekly Desk Pad",
+    name: "Weekly Desk Planner",
     category: "organizers",
-    categoryLabel: "Desk Organizers",
-    price: 15,
+    categoryLabel: "Organizers",
+    price: 499,
     rating: 4.7,
     reviews: 132,
-    variants: ["52 Tear-Off Sheets", "104 Sheets (2-Year)"],
-    desc: "Horizontal keyboard-friendly layout with daily priorities, habit tracker, and notes margin.",
-    art: { bg: "#ECEAE3", primary: "#4E6851", secondary: "#D8CEBE", type: "planner" }
+    variants: ["52 Weeks", "104 Weeks"],
+    desc: "Open weekly layout for daily tasks.",
+    image: "images/weekly-desk-planner.jpg"
   },
   {
     id: "midnight-ink-bottle",
-    name: "Midnight Bottled Fountain Ink (50ml)",
+    name: "Fountain Pen Ink (30ml)",
     category: "pens",
     categoryLabel: "Pens & Ink",
-    price: 17,
+    price: 599,
     rating: 4.9,
     reviews: 118,
-    variants: ["Midnight Indigo", "Forest Moss", "Sepia Umber"],
-    desc: "Smooth-flowing dye ink in a heavy faceted glass inkwell with an internal filling cone.",
-    art: { bg: "#E7EBF1", primary: "#274C77", secondary: "#1E2A38", type: "ink" }
+    variants: ["Classic Black", "Midnight Blue"],
+    desc: "Smooth ink in a glass desk bottle.",
+    image: "images/midnight-ink-bottle.jpg"
   },
   {
     id: "brass-pen-rest",
-    name: "Minimalist Brass Pen Rest",
+    name: "Metal Desk Pen Holder",
     category: "organizers",
-    categoryLabel: "Desk Organizers",
-    price: 14,
+    categoryLabel: "Organizers",
+    price: 399,
     rating: 4.8,
     reviews: 74,
-    variants: ["Brushed Brass", "Matte Black"],
-    desc: "Solid milled cradle that keeps your favorite pen ready on your desk without rolling.",
-    art: { bg: "#F2ECE0", primary: "#C49354", secondary: "#6B5233", type: "rest" }
+    variants: ["Matte Black", "Brushed Steel"],
+    desc: "Mesh metal cup to keep pens tidy.",
+    image: "images/brass-pen-rest.jpg"
   },
   {
     id: "starter-desk-bundle",
-    name: "The Everyday Writer Kit",
+    name: "Everyday Writer Kit",
     category: "gifts",
     categoryLabel: "Gift Sets",
-    price: 58,
+    price: 2199,
     rating: 5.0,
     reviews: 91,
-    variants: ["Sage + Brass", "Charcoal + Brass"],
-    desc: "Gift-boxed trio: Lay-Flat Linen Notebook A5, Solid Brass Fountain Pen, and Midnight Ink.",
-    art: { bg: "#EFE7D9", primary: "#2F4858", secondary: "#B5653B", type: "bundle" }
+    variants: ["Classic Set", "Studio Set"],
+    desc: "Gift set with notebook, pen, and ink.",
+    image: "images/starter-desk-bundle.jpg"
   }
 ];
 
-function renderProductSVG(art, label) {
-  const { bg, primary, secondary, type } = art;
-  let shape = "";
-
-  if (type === "notebook" || type === "planner") {
-    shape = `
-      <rect x="74" y="26" width="92" height="128" rx="8" fill="${primary}" />
-      <rect x="82" y="26" width="9" height="128" fill="${secondary}" />
-      <rect x="100" y="46" width="52" height="28" rx="4" fill="#FAF7F2" />
-      <line x1="108" y1="56" x2="144" y2="56" stroke="${primary}" stroke-width="2.5" stroke-linecap="round" />
-      <line x1="108" y1="64" x2="134" y2="64" stroke="#B6B0A4" stroke-width="2.5" stroke-linecap="round" />
-    `;
-  } else if (type === "fountain" || type === "pencil") {
-    shape = `
-      <g transform="rotate(-32 120 90)">
-        <rect x="52" y="81" width="118" height="18" rx="9" fill="${primary}" />
-        <polygon points="170,82 192,90 170,98" fill="${secondary}" />
-        <rect x="64" y="81" width="12" height="18" fill="${secondary}" opacity="0.55" />
-      </g>
-    `;
-  } else if (type === "penset") {
-    shape = `
-      <rect x="66" y="42" width="16" height="96" rx="8" fill="${primary}" />
-      <rect x="92" y="34" width="16" height="104" rx="8" fill="${secondary}" />
-      <rect x="118" y="46" width="16" height="92" rx="8" fill="#557A67" />
-      <rect x="144" y="38" width="16" height="100" rx="8" fill="#2F4858" />
-    `;
-  } else if (type === "caddy") {
-    shape = `
-      <rect x="52" y="86" width="136" height="48" rx="8" fill="${primary}" />
-      <rect x="64" y="46" width="14" height="44" rx="5" fill="${secondary}" />
-      <rect x="86" y="36" width="12" height="54" rx="5" fill="#2F4858" />
-      <rect x="116" y="62" width="56" height="26" rx="4" fill="#FAF7F2" />
-    `;
-  } else if (type === "sketchpad") {
-    shape = `
-      <rect x="58" y="32" width="124" height="116" rx="6" fill="#FAF7F2" stroke="${primary}" stroke-width="3" />
-      <circle cx="102" cy="78" r="22" fill="${primary}" opacity="0.72" />
-      <circle cx="132" cy="96" r="24" fill="${secondary}" opacity="0.65" />
-    `;
-  } else if (type === "washi") {
-    shape = `
-      <circle cx="84" cy="94" r="28" fill="${primary}" />
-      <circle cx="84" cy="94" r="12" fill="${bg}" />
-      <circle cx="136" cy="82" r="28" fill="${secondary}" />
-      <circle cx="136" cy="82" r="12" fill="${bg}" />
-      <circle cx="164" cy="112" r="22" fill="#C49354" />
-      <circle cx="164" cy="112" r="9" fill="${bg}" />
-    `;
-  } else if (type === "ink") {
-    shape = `
-      <rect x="84" y="64" width="72" height="78" rx="12" fill="#FAF7F2" stroke="${secondary}" stroke-width="3" />
-      <rect x="102" y="42" width="36" height="22" rx="4" fill="${secondary}" />
-      <rect x="96" y="84" width="48" height="44" rx="6" fill="${primary}" />
-    `;
-  } else if (type === "rest") {
-    shape = `
-      <rect x="64" y="102" width="112" height="22" rx="6" fill="${primary}" />
-      <rect x="50" y="76" width="140" height="14" rx="7" fill="${secondary}" />
-    `;
-  } else {
-    shape = `
-      <rect x="50" y="36" width="84" height="110" rx="8" fill="${primary}" />
-      <rect x="144" y="48" width="48" height="92" rx="8" fill="${secondary}" />
-      <circle cx="168" cy="94" r="14" fill="#FAF7F2" />
-    `;
-  }
-
-  return `
-    <svg viewBox="0 0 240 180" width="100%" height="100%" role="img" aria-label="${label}">
-      <rect width="240" height="180" fill="${bg}" />
-      ${shape}
-    </svg>
-  `;
+function renderProductImage(product) {
+  return `<img src="${product.image}" alt="${product.name}" loading="lazy" />`;
 }
 
 const STORAGE_CART = "stationary_shop_cart_v1";
@@ -287,7 +218,7 @@ const els = {
 let toastTimer = null;
 
 function formatMoney(num) {
-  return `$${num.toFixed(2)}`;
+  return `₹${Math.round(num).toLocaleString("en-IN")}`;
 }
 
 function showToast(msg) {
@@ -325,15 +256,15 @@ function getFilteredProducts() {
 
 function renderProducts() {
   const items = getFilteredProducts();
-  els.resultsMeta.textContent = `Showing ${items.length} of ${PRODUCTS.length} items${
-    state.wishlistOnly ? " (saved wishlist)" : ""
+  els.resultsMeta.textContent = `${items.length} of ${PRODUCTS.length} items${
+    state.wishlistOnly ? " (saved)" : ""
   }`;
 
   if (!items.length) {
     els.grid.innerHTML = `
       <div class="empty-state">
-        <p>No stationery matched your filter.</p>
-        <button class="btn btn-secondary btn-sm" type="button" id="resetFiltersBtn">Reset Filters</button>
+        <p>No items found.</p>
+        <button class="btn btn-secondary btn-sm" type="button" id="resetFiltersBtn">Reset</button>
       </div>
     `;
     document.getElementById("resetFiltersBtn").addEventListener("click", () => {
@@ -354,7 +285,7 @@ function renderProducts() {
       return `
         <article class="product-card" data-id="${p.id}">
           <div class="product-media" data-open-qv="${p.id}">
-            ${renderProductSVG(p.art, p.name)}
+            ${renderProductImage(p)}
             <button
               class="wish-btn ${saved ? "saved" : ""}"
               type="button"
@@ -404,7 +335,7 @@ function addToCart(productId, variant) {
   saveState();
   renderHeaderCounts();
   renderCart();
-  showToast(`Added "${product.name}" to cart`);
+  showToast(`Added "${product.name}"`);
 }
 
 function computeTotals() {
@@ -412,9 +343,9 @@ function computeTotals() {
     const product = PRODUCTS.find((p) => p.id === item.id);
     return sum + (product ? product.price * item.qty : 0);
   }, 0);
-  const discount = state.promoApplied ? subtotal * 0.1 : 0;
+  const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
   const afterDiscount = Math.max(0, subtotal - discount);
-  const shipping = afterDiscount === 0 || afterDiscount >= 40 ? 0 : 6;
+  const shipping = afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   const total = afterDiscount + shipping;
   return { subtotal, discount, afterDiscount, shipping, total };
 }
@@ -428,12 +359,12 @@ function renderHeaderCounts() {
 function renderCart() {
   const { subtotal, discount, afterDiscount, shipping, total } = computeTotals();
 
-  if (afterDiscount >= 40) {
-    els.shippingText.textContent = "You unlocked free standard shipping!";
+  if (afterDiscount >= FREE_SHIPPING_THRESHOLD) {
+    els.shippingText.textContent = "Free shipping unlocked!";
     els.shippingBar.style.width = "100%";
   } else {
-    const remaining = Math.max(0, 40 - afterDiscount);
-    const pct = Math.min(100, Math.round((afterDiscount / 40) * 100));
+    const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+    const pct = Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
     els.shippingText.textContent = `Add ${formatMoney(remaining)} more for free shipping`;
     els.shippingBar.style.width = `${pct}%`;
   }
@@ -447,7 +378,7 @@ function renderCart() {
         if (!product) return "";
         return `
           <div class="cart-item">
-            <div class="cart-thumb">${renderProductSVG(product.art, product.name)}</div>
+            <div class="cart-thumb">${renderProductImage(product)}</div>
             <div>
               <div class="cart-item-title">${product.name}</div>
               <div class="cart-item-variant">${item.variant}</div>
@@ -489,7 +420,7 @@ function openQuickView(productId) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
   state.activeQuickViewId = productId;
-  els.qvArt.innerHTML = renderProductSVG(product.art, product.name);
+  els.qvArt.innerHTML = renderProductImage(product);
   els.qvCategory.textContent = product.categoryLabel;
   els.qvTitle.textContent = product.name;
   els.qvRating.textContent = `★ ${product.rating.toFixed(1)} (${product.reviews} reviews)`;
@@ -653,7 +584,7 @@ els.checkoutForm.addEventListener("submit", (e) => {
   const email = document.getElementById("coEmail").value.trim();
   const orderNum = `ST-${Math.floor(1000 + Math.random() * 9000)}`;
   els.coOrderId.textContent = `Order #${orderNum}`;
-  els.coSuccessText.textContent = `Thanks, ${name}! A demo confirmation for ${email} has been generated.`;
+  els.coSuccessText.textContent = `Thanks, ${name}! Demo order confirmed for ${email}.`;
   els.checkoutForm.hidden = true;
   els.coSuccess.hidden = false;
   state.cart = [];
@@ -670,7 +601,7 @@ els.coDoneBtn.addEventListener("click", closeCheckout);
 els.newsletterForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const email = els.newsletterEmail.value.trim();
-  els.newsletterMessage.textContent = `Subscribed ${email} — watch your inbox for our next paper & ink drop.`;
+  els.newsletterMessage.textContent = `Subscribed ${email}.`;
   els.newsletterForm.reset();
 });
 

@@ -289,8 +289,9 @@ button, input, select {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  max-width: 360px;
   margin: 0;
   padding-top: 20px;
   border-top: 1px solid var(--border);
@@ -320,6 +321,17 @@ button, input, select {
   border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 360 / 250;
+  background: var(--bg-alt);
+}
+
+.showcase-art img,
+.product-media img,
+.qv-art img,
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .showcase-footer {

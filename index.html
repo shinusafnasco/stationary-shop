@@ -6,15 +6,15 @@
   <title>Stationary Shop — Fine Paper, Pens &amp; Desk Essentials</title>
   <meta
     name="description"
-    content="Curated notebooks, fountain & gel pens, desk organizers, and art supplies crafted for everyday writing and calmer workspaces."
+    content="Notebooks, pens, desk organizers, and art supplies for daily writing."
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="announcement-bar">
-    <span>Free shipping on orders over $40</span>
+    <span>Free shipping over ₹999</span>
     <span class="dot" aria-hidden="true">•</span>
-    <span>Use code <strong>INK10</strong> for 10% off your first order</span>
+    <span>Use code <strong>INK10</strong> for 10% off</span>
   </div>
 
   <header class="site-header">
@@ -46,7 +46,7 @@
             <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
             <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
-          <input id="searchInput" type="search" placeholder="Search pens, notebooks..." />
+          <input id="searchInput" type="search" placeholder="Search products..." />
         </label>
 
         <button id="wishlistFilterBtn" class="icon-btn" type="button" title="Show saved items" aria-pressed="false">
@@ -77,58 +77,43 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Small-Batch Stationery Studio</span>
-          <h1>Thoughtful paper, precision ink, calmer desks.</h1>
+          <span class="eyebrow">Stationery Studio</span>
+          <h1>Simple tools for daily writing.</h1>
           <p>
-            Discover fountain pens balanced for long writing sessions, 120gsm lay-flat
-            notebooks that resist bleed-through, and warm desk tools built to last.
+            Smooth pens, quality notebooks, and neat desk essentials.
           </p>
           <div class="hero-cta">
-            <a href="#catalog" class="btn btn-primary">Shop All Goods</a>
-            <a href="#collections" class="btn btn-secondary">Explore Curated Sets</a>
+            <a href="#catalog" class="btn btn-primary">Shop Now</a>
+            <a href="#collections" class="btn btn-secondary">Collections</a>
           </div>
           <dl class="hero-stats">
             <div>
-              <dt>120gsm</dt>
-              <dd>Fountain-pen friendly paper</dd>
-            </div>
-            <div>
               <dt>48hr</dt>
-              <dd>Careful dispatch &amp; packing</dd>
+              <dd>Fast dispatch</dd>
             </div>
             <div>
               <dt>4.9 ★</dt>
-              <dd>Loved by 2,400+ writers</dd>
+              <dd>2,400+ happy buyers</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero-showcase" aria-label="Featured seasonal kit">
+        <div class="hero-showcase" aria-label="Featured kit">
           <div class="showcase-card">
             <div class="showcase-art">
-              <svg viewBox="0 0 360 250" width="100%" height="100%" role="img" aria-label="Notebook, brass pen, and ink bottle illustration">
-                <rect width="360" height="250" rx="16" fill="#F2ECE1" />
-                <circle cx="290" cy="58" r="46" fill="#E6D8C3" />
-                <rect x="44" y="42" width="150" height="174" rx="10" fill="#2F4858" />
-                <rect x="54" y="42" width="12" height="174" fill="#233744" />
-                <rect x="78" y="72" width="92" height="46" rx="4" fill="#FAF7F2" />
-                <line x1="90" y1="88" x2="156" y2="88" stroke="#9EA7A2" stroke-width="3" stroke-linecap="round" />
-                <line x1="90" y1="100" x2="140" y2="100" stroke="#C5BEB2" stroke-width="3" stroke-linecap="round" />
-                <rect x="190" y="138" width="122" height="14" rx="7" transform="rotate(-24 190 138)" fill="#C68B59" />
-                <polygon points="300,82 315,75 307,93" fill="#2D2A26" />
-                <rect x="234" y="138" width="58" height="68" rx="10" fill="#FAF7F2" stroke="#2D2A26" stroke-width="2.5" />
-                <rect x="247" y="122" width="32" height="18" rx="4" fill="#2D2A26" />
-                <rect x="244" y="156" width="38" height="32" rx="4" fill="#3B6E8C" opacity="0.9" />
-              </svg>
+              <img
+                src="images/starter-desk-bundle.jpg"
+                alt="Everyday Writer Kit with notebook, pens, and ink"
+              />
             </div>
             <div class="showcase-footer">
               <div>
-                <span class="tag">Featured Bundle</span>
-                <h2>The Everyday Writer Kit</h2>
-                <p>A5 Linen Notebook + Brass Fountain Pen + Midnight Ink</p>
+                <span class="tag">Featured Kit</span>
+                <h2>Everyday Writer Kit</h2>
+                <p>Notebook + Brass Pen + Ink</p>
               </div>
               <button class="btn btn-primary btn-sm" type="button" data-quick-add="starter-desk-bundle">
-                Add Kit — $58
+                Add Kit — ₹2,199
               </button>
             </div>
           </div>
@@ -140,8 +125,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Curated Catalog</span>
-            <h2>Everything for your desk</h2>
+            <span class="eyebrow">Catalog</span>
+            <h2>Desk essentials</h2>
           </div>
           <div class="catalog-controls">
             <label class="sort-wrap">
@@ -158,10 +143,10 @@
 
         <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Product categories">
           <button class="tab-btn active" type="button" data-category="all">All</button>
-          <button class="tab-btn" type="button" data-category="notebooks">Notebooks &amp; Paper</button>
+          <button class="tab-btn" type="button" data-category="notebooks">Notebooks</button>
           <button class="tab-btn" type="button" data-category="pens">Pens &amp; Ink</button>
-          <button class="tab-btn" type="button" data-category="organizers">Desk Organizers</button>
-          <button class="tab-btn" type="button" data-category="art">Art &amp; Sketching</button>
+          <button class="tab-btn" type="button" data-category="organizers">Organizers</button>
+          <button class="tab-btn" type="button" data-category="art">Art</button>
           <button class="tab-btn" type="button" data-category="gifts">Gift Sets</button>
         </div>
 
@@ -175,31 +160,31 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Shop by Purpose</span>
-            <h2>Curated collections</h2>
+            <span class="eyebrow">Collections</span>
+            <h2>Shop by need</h2>
           </div>
         </div>
 
         <div class="collections-grid">
           <article class="collection-card">
-            <span class="collection-kicker">01 / Daily Notes</span>
-            <h3>The Morning Pages</h3>
-            <p>Thread-bound 120gsm notebooks paired with smooth-gliding gel and fountain pens.</p>
-            <button class="text-link" type="button" data-filter-cat="notebooks">Browse Notebooks →</button>
+            <span class="collection-kicker">01 / Notes</span>
+            <h3>Daily Writing</h3>
+            <p>Smooth notebooks and pens for everyday notes.</p>
+            <button class="text-link" type="button" data-filter-cat="notebooks">Shop Notebooks →</button>
           </article>
 
           <article class="collection-card">
-            <span class="collection-kicker">02 / Precision Tools</span>
-            <h3>Drafting &amp; Sketch</h3>
-            <p>Weighted mechanical pencils, cold-press watercolor blocks, and archival fineliners.</p>
-            <button class="text-link" type="button" data-filter-cat="art">Browse Art Supplies →</button>
+            <span class="collection-kicker">02 / Art</span>
+            <h3>Sketch &amp; Draw</h3>
+            <p>Pencils, tapes, and thick watercolor paper.</p>
+            <button class="text-link" type="button" data-filter-cat="art">Shop Art →</button>
           </article>
 
           <article class="collection-card">
-            <span class="collection-kicker">03 / Clutter-Free</span>
-            <h3>The Calm Desk</h3>
-            <p>Solid walnut organizers, brass pen rests, and desktop planners that anchor your day.</p>
-            <button class="text-link" type="button" data-filter-cat="organizers">Browse Organizers →</button>
+            <span class="collection-kicker">03 / Desk</span>
+            <h3>Tidy Desk</h3>
+            <p>Trays, planners, and holders for a neat space.</p>
+            <button class="text-link" type="button" data-filter-cat="organizers">Shop Organizers →</button>
           </article>
         </div>
       </div>
@@ -208,26 +193,24 @@
     <section id="craft" class="craft-section">
       <div class="container craft-grid">
         <div>
-          <span class="eyebrow">Why Paper Matters</span>
-          <h2>Made for tactile focus in a noisy digital world.</h2>
+          <span class="eyebrow">Why Us</span>
+          <h2>Made for everyday focus.</h2>
           <p>
-            Every item in our catalog is tested in-house with wet fountain pen inks,
-            erasers, and daily carry. We prioritize FSC-certified acid-free paper,
-            refillable metal barrels, and plastic-free protective packaging.
+            Tested for smooth writing, refillable use, and clean packing.
           </p>
         </div>
         <div class="craft-pillars">
           <div class="pillar">
-            <strong>Acid-Free &amp; Archival</strong>
-            <span>Pages stay crisp for decades without yellowing or feathering.</span>
+            <strong>Clean Paper</strong>
+            <span>No ink bleed or smudges.</span>
           </div>
           <div class="pillar">
-            <strong>Refillable First</strong>
-            <span>Standard international cartridges, converters, and replaceable leads.</span>
+            <strong>Refillable</strong>
+            <span>Easy ink and lead refills.</span>
           </div>
           <div class="pillar">
-            <strong>30-Day Guarantee</strong>
-            <span>Try your tools at your desk—easy returns if anything feels off.</span>
+            <strong>30-Day Returns</strong>
+            <span>Simple returns if not satisfied.</span>
           </div>
         </div>
       </div>
@@ -236,9 +219,9 @@
     <section id="newsletter" class="newsletter-section">
       <div class="container newsletter-box">
         <div>
-          <span class="eyebrow">Stationery Dispatch</span>
-          <h2>Get early access to seasonal paper &amp; ink drops.</h2>
-          <p>Monthly notes on new arrivals, journaling prompts, and subscriber-only sets.</p>
+          <span class="eyebrow">Updates</span>
+          <h2>Get new drop alerts.</h2>
+          <p>Monthly updates on new items and offers.</p>
         </div>
         <form id="newsletterForm" class="newsletter-form">
           <input
@@ -248,7 +231,7 @@
             placeholder="you@example.com"
             aria-label="Email address"
           />
-          <button class="btn btn-primary" type="submit">Join List</button>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
         </form>
         <p id="newsletterMessage" class="newsletter-msg" role="status" aria-live="polite"></p>
       </div>
@@ -259,7 +242,7 @@
     <div class="container footer-inner">
       <div>
         <strong>Stationary Shop</strong>
-        <p>Independent stationery storefront • Deployed on Vercel from GitHub.</p>
+        <p>Simple stationery for everyday desks.</p>
       </div>
       <div class="footer-links">
         <a href="#catalog">Catalog</a>
@@ -283,7 +266,7 @@
           <div id="qvRating" class="qv-rating"></div>
           <p id="qvDesc" class="qv-desc"></p>
           <div class="qv-variants">
-            <label for="qvVariantSelect">Option / Variant</label>
+            <label for="qvVariantSelect">Option</label>
             <select id="qvVariantSelect"></select>
           </div>
           <div class="qv-footer">
@@ -304,7 +287,7 @@
     </div>
 
     <div class="shipping-meter">
-      <p id="shippingText">Add $40.00 for free shipping</p>
+      <p id="shippingText">Add ₹999 more for free shipping</p>
       <div class="meter-track">
         <div id="shippingBar" class="meter-fill" style="width: 0%"></div>
       </div>
@@ -314,20 +297,20 @@
 
     <div class="drawer-foot">
       <form id="promoForm" class="promo-row">
-        <input id="promoInput" type="text" placeholder="Promo code (try INK10)" aria-label="Promo code" />
+        <input id="promoInput" type="text" placeholder="Code (try INK10)" aria-label="Promo code" />
         <button class="btn btn-secondary btn-sm" type="submit">Apply</button>
       </form>
       <p id="promoStatus" class="promo-status"></p>
 
       <div class="totals">
-        <div><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
-        <div id="discountRow" hidden><span>Discount (10%)</span><span id="discountVal">-$0.00</span></div>
-        <div><span>Shipping</span><span id="shippingVal">$0.00</span></div>
-        <div class="total-line"><strong>Total</strong><strong id="totalVal">$0.00</strong></div>
+        <div><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+        <div id="discountRow" hidden><span>Discount (10%)</span><span id="discountVal">-₹0</span></div>
+        <div><span>Shipping</span><span id="shippingVal">₹0</span></div>
+        <div class="total-line"><strong>Total</strong><strong id="totalVal">₹0</strong></div>
       </div>
 
       <button id="checkoutOpenBtn" class="btn btn-primary btn-full" type="button" disabled>
-        Proceed to Checkout
+        Checkout
       </button>
     </div>
   </aside>
@@ -336,27 +319,27 @@
   <div id="checkoutModal" class="modal-backdrop" hidden>
     <div class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="coTitle">
       <button id="coCloseBtn" class="modal-close" type="button" aria-label="Close checkout">✕</button>
-      <h2 id="coTitle">Express Checkout</h2>
-      <p class="co-note">Demo checkout — no real payment is processed.</p>
+      <h2 id="coTitle">Checkout</h2>
+      <p class="co-note">Demo checkout — no real payment.</p>
 
       <form id="checkoutForm" class="co-form">
         <label>
           Full Name
-          <input id="coName" type="text" required placeholder="Alex Morgan" />
+          <input id="coName" type="text" required placeholder="Aarav Sharma" />
         </label>
         <label>
           Email Address
-          <input id="coEmail" type="email" required placeholder="alex@example.com" />
+          <input id="coEmail" type="email" required placeholder="aarav@example.com" />
         </label>
         <label>
           Shipping Address
-          <input id="coAddress" type="text" required placeholder="42 Paper Mill Lane, Portland, OR" />
+          <input id="coAddress" type="text" required placeholder="42 MG Road, Bengaluru" />
         </label>
         <div class="co-summary">
-          <span>Order Total</span>
-          <strong id="coTotalVal">$0.00</strong>
+          <span>Total</span>
+          <strong id="coTotalVal">₹0</strong>
         </div>
-        <button class="btn btn-primary btn-full" type="submit">Place Demo Order</button>
+        <button class="btn btn-primary btn-full" type="submit">Place Order</button>
       </form>
 
       <div id="coSuccess" class="co-success" hidden>
