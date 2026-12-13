@@ -154,6 +154,35 @@ function renderProductImage(product) {
 
 const STORAGE_CART = "stationary_shop_cart_v1";
 const STORAGE_WISH = "stationary_shop_wish_v1";
+const STORAGE_ORDERS = "stationary_shop_orders_v1";
+const STORAGE_PROFILE = "stationary_shop_profile_v1";
+
+const DEFAULT_ORDERS = [
+  {
+    id: "ST-1042",
+    date: "10 Dec 2026",
+    status: "Delivered",
+    address: "42 MG Road, Bengaluru",
+    total: 1998,
+    items: [
+      { id: "linen-notebook-a5", variant: "Dot Grid — Sage", qty: 1, price: 699 },
+      { id: "brass-fountain-pen", variant: "Fine Nib (0.5mm)", qty: 1, price: 1299 }
+    ]
+  }
+];
+
+function loadOrders() {
+  const raw = localStorage.getItem(STORAGE_ORDERS);
+  if (raw === null) {
+    localStorage.setItem(STORAGE_ORDERS, JSON.stringify(DEFAULT_ORDERS));
+    return [...DEFAULT_ORDERS];
+  }
+  try {
+    return JSON.parse(raw) || [];
+  } catch {
+    return [];
+  }
+}
 
 const state = {
   category: "all",
@@ -163,6 +192,11 @@ const state = {
   promoApplied: false,
   cart: JSON.parse(localStorage.getItem(STORAGE_CART) || "[]"),
   wishlist: JSON.parse(localStorage.getItem(STORAGE_WISH) || "[]"),
+  orders: loadOrders(),
+  profile: JSON.parse(
+    localStorage.getItem(STORAGE_PROFILE) ||
+      JSON.stringify({ name: "Aarav Sharma", email: "aarav@example.com" })
+  ),
   activeQuickViewId: null
 };
 
@@ -208,7 +242,21 @@ const els = {
   coSuccess: document.getElementById("coSuccess"),
   coOrderId: document.getElementById("coOrderId"),
   coSuccessText: document.getElementById("coSuccessText"),
+  coViewOrdersBtn: document.getElementById("coViewOrdersBtn"),
   coDoneBtn: document.getElementById("coDoneBtn"),
+  profileMenu: document.querySelector(".profile-menu"),
+  profileBtn: document.getElementById("profileBtn"),
+  profileDropdown: document.getElementById("profileDropdown"),
+  profileAvatar: document.getElementById("profileAvatar"),
+  profileName: document.getElementById("profileName"),
+  profileEmail: document.getElementById("profileEmail"),
+  ordersCountBadge: document.getElementById("ordersCountBadge"),
+  profileSavedCount: document.getElementById("profileSavedCount"),
+  viewOrdersBtn: document.getElementById("viewOrdersBtn"),
+  profileSavedBtn: document.getElementById("profileSavedBtn"),
+  ordersModal: document.getElementById("ordersModal"),
+  ordersCloseBtn: document.getElementById("ordersCloseBtn"),
+  ordersList: document.getElementById("ordersList"),
   newsletterForm: document.getElementById("newsletterForm"),
   newsletterEmail: document.getElementById("newsletterEmail"),
   newsletterMessage: document.getElementById("newsletterMessage"),
@@ -233,6 +281,8 @@ function showToast(msg) {
 function saveState() {
   localStorage.setItem(STORAGE_CART, JSON.stringify(state.cart));
   localStorage.setItem(STORAGE_WISH, JSON.stringify(state.wishlist));
+  localStorage.setItem(STORAGE_ORDERS, JSON.stringify(state.orders));
+  localStorage.setItem(STORAGE_PROFILE, JSON.stringify(state.profile));
 }
 
 function getFilteredProducts() {
@@ -354,6 +404,22 @@ function renderHeaderCounts() {
   const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
   els.cartCount.textContent = String(totalQty);
   els.wishlistCount.textContent = String(state.wishlist.length);
+  els.ordersCountBadge.textContent = String(state.orders.length);
+  els.profileSavedCount.textContent = String(state.wishlist.length);
+  renderProfileInfo();
+}
+
+function renderProfileInfo() {
+  const name = state.profile.name || "Guest User";
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+  els.profileAvatar.textContent = initials || "U";
+  els.profileName.textContent = name;
+  els.profileEmail.textContent = state.profile.email || "guest@example.com";
 }
 
 function renderCart() {
@@ -449,6 +515,76 @@ function closeCheckout() {
   els.checkoutModal.hidden = true;
 }
 
+function toggleProfileMenu(forceOpen) {
+  const open = typeof forceOpen === "boolean" ? forceOpen : els.profileDropdown.hidden;
+  els.profileDropdown.hidden = !open;
+  els.profileBtn.setAttribute("aria-expanded", String(open));
+}
+
+function renderOrders() {
+  if (!state.orders.length) {
+    els.ordersList.innerHTML = `
+      <div class="empty-state">
+        <p>No orders yet.</p>
+      </div>
+    `;
+    return;
+  }
+
+  els.ordersList.innerHTML = state.orders
+    .map((order) => {
+      const itemsHtml = order.items
+        .map((item) => {
+          const product = PRODUCTS.find((p) => p.id === item.id);
+          const title = product ? product.name : item.name || "Stationery Item";
+          const img = product ? renderProductImage(product) : "";
+          return `
+            <div class="order-item-row">
+              <div class="cart-thumb">${img}</div>
+              <div>
+                <div class="cart-item-title">${title}</div>
+                <div class="cart-item-variant">${item.variant} × ${item.qty}</div>
+              </div>
+              <strong>${formatMoney(item.price * item.qty)}</strong>
+            </div>
+          `;
+        })
+        .join("");
+
+      const statusClass = order.status === "Delivered" ? "delivered" : "confirmed";
+      return `
+        <article class="order-card">
+          <div class="order-card-head">
+            <div>
+              <strong>Order #${order.id}</strong>
+              <span class="order-date">${order.date}</span>
+            </div>
+            <span class="order-status ${statusClass}">${order.status}</span>
+          </div>
+          <div class="order-items">${itemsHtml}</div>
+          <div class="order-card-foot">
+            <span class="order-address">${order.address}</span>
+            <div class="order-foot-right">
+              <strong>Total: ${formatMoney(order.total)}</strong>
+              <button class="btn btn-secondary btn-sm" type="button" data-reorder="${order.id}">Order Again</button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function openOrders() {
+  toggleProfileMenu(false);
+  renderOrders();
+  els.ordersModal.hidden = false;
+}
+
+function closeOrders() {
+  els.ordersModal.hidden = true;
+}
+
 // Event wiring
 els.categoryTabs.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-category]");
@@ -458,15 +594,40 @@ els.categoryTabs.addEventListener("click", (e) => {
   renderProducts();
 });
 
-document.querySelectorAll("[data-filter-cat]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    state.category = btn.dataset.filterCat;
-    state.wishlistOnly = false;
-    els.wishlistFilterBtn.setAttribute("aria-pressed", "false");
-    syncCategoryTabs();
-    renderProducts();
-    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-  });
+els.profileBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleProfileMenu();
+});
+
+document.addEventListener("click", (e) => {
+  if (!els.profileDropdown.hidden && !els.profileMenu.contains(e.target)) {
+    toggleProfileMenu(false);
+  }
+});
+
+els.viewOrdersBtn.addEventListener("click", openOrders);
+
+els.profileSavedBtn.addEventListener("click", () => {
+  toggleProfileMenu(false);
+  state.wishlistOnly = true;
+  els.wishlistFilterBtn.setAttribute("aria-pressed", "true");
+  renderProducts();
+  document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+});
+
+els.ordersCloseBtn.addEventListener("click", closeOrders);
+els.ordersModal.addEventListener("click", (e) => {
+  if (e.target === els.ordersModal) closeOrders();
+});
+
+els.ordersList.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-reorder]");
+  if (!btn) return;
+  const order = state.orders.find((o) => o.id === btn.dataset.reorder);
+  if (!order) return;
+  order.items.forEach((item) => addToCart(item.id, item.variant));
+  closeOrders();
+  openCart();
 });
 
 document.querySelectorAll("[data-quick-add]").forEach((btn) => {
@@ -582,7 +743,36 @@ els.checkoutForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("coName").value.trim();
   const email = document.getElementById("coEmail").value.trim();
+  const address = document.getElementById("coAddress").value.trim();
+  const { total } = computeTotals();
   const orderNum = `ST-${Math.floor(1000 + Math.random() * 9000)}`;
+  const today = new Date().toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+
+  const orderItems = state.cart.map((item) => {
+    const product = PRODUCTS.find((p) => p.id === item.id);
+    return {
+      id: item.id,
+      name: product ? product.name : "Item",
+      variant: item.variant,
+      qty: item.qty,
+      price: product ? product.price : 0
+    };
+  });
+
+  state.orders.unshift({
+    id: orderNum,
+    date: today,
+    status: "Confirmed",
+    address,
+    total,
+    items: orderItems
+  });
+  state.profile = { name, email };
+
   els.coOrderId.textContent = `Order #${orderNum}`;
   els.coSuccessText.textContent = `Thanks, ${name}! Demo order confirmed for ${email}.`;
   els.checkoutForm.hidden = true;
@@ -596,6 +786,11 @@ els.checkoutForm.addEventListener("submit", (e) => {
   renderCart();
 });
 
+els.coViewOrdersBtn.addEventListener("click", () => {
+  closeCheckout();
+  openOrders();
+});
+
 els.coDoneBtn.addEventListener("click", closeCheckout);
 
 els.newsletterForm.addEventListener("submit", (e) => {
@@ -607,9 +802,11 @@ els.newsletterForm.addEventListener("submit", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    toggleProfileMenu(false);
     closeQuickView();
     closeCart();
     closeCheckout();
+    closeOrders();
   }
 });
 
